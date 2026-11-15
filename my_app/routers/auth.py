@@ -56,7 +56,7 @@ async def login(
         access_token = auth.create_access_token(data={"user_id": user.id})
         return {
             "access_tokens": access_token,
-            "token_type": "bearer"
+            "token_type": "bearer",
         }
 
     except Exception as e:

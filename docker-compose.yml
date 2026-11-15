@@ -4,7 +4,7 @@ services:
     restart: always
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: my-password
       POSTGRES_DB: fastapi
     ports: ["5432:5432"]
     volumes: ["pgdata:/var/lib/postgresql/data"]
