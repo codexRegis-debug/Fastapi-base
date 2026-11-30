@@ -3,7 +3,7 @@ from typing import Optional
 from datetime import datetime
 
 class UserCreate(BaseModel):
-    useremail: EmailStr
+    email: EmailStr
     userpassword: str
     username: str
 

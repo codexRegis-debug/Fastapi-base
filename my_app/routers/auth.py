@@ -6,6 +6,7 @@ from sqlalchemy.future import select
 from my_app.schemas import schemas
 from my_app.data import my_base
 from my_app.models import models
+from my_app.services import auth
 import asyncio
 
 router = APIRouter(tags=['Auth'])
@@ -23,8 +24,8 @@ async def signup(
             raise HTTPException(status_code=400, detail="Email already registered")
         hashed_password = auth.get_password_hash(user.userpassword)
         new_user = models.User(
-            username=username,
-            useremail=user.email,
+            username=user.username,
+            useremail=user.email, # might edit
             hashed_password=hashed_password,
         )
     except Exception as e:
@@ -32,9 +33,9 @@ async def signup(
 
         raise HTTPException(status_code=500, detail=str(e))
 
-    db.add()
-    db.commit()
-    db.refresh(new_user)
+    db.add(new_user)
+    await db.commit()
+    await db.refresh(new_user)
     return new_user
 
 @router.post("/login", response_model=schemas.Token)

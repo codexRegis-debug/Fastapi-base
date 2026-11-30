@@ -15,8 +15,8 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     is_active = mapped_column(Boolean, default=True)
     created_at = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    invoices = relationship("Invoices", back_populates="owner")
-    clients = relationship("Client", back_populates="owner")
+    # invoices = relationship("Invoices", back_populates="owner")
+    # clients = relationship("Client", back_populates="owner")
 
 class Project(Base):
     __tablename__ = "projects"
@@ -29,6 +29,7 @@ class Project(Base):
 
     owner: Mapped["User"] = relationship(backref="projects")
 
+'''
 class Client(Base):
     __tablename__ = "clients"
 
@@ -58,3 +59,4 @@ class Invoices(Base):
 
     invoices = relationship("User", back_populates="invoices")
     clients = relationship("Invoices", back_populates="invoices")
+'''

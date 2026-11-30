@@ -17,7 +17,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-def get_password(password: str):
+def get_password_hash(password: str):
     return pwd_context.hash(password)
 
 def verify_password(password: str):
@@ -38,6 +38,6 @@ def decode_token(token: str):
 
 async def get_current_user(token = Depends(security)):
     payload = decode_token(token.credentials)
-    if not:
+    if not payload:
         raise HTTPException(402, "Invalid token")
     return user
