@@ -19,7 +19,6 @@ async def signup(
         stmt = select(models.User).where(models.User.useremail == user.useremail)
         result = await db.execute(stmt)
         db_user = result.scalar_one_or_none()
-        # db_user = await db.query(models.User).filter(models.User.email == user.email).first()
         if db_user:
             raise HTTPException(status_code=400, detail="Email already registered")
         hashed_password = auth.get_password_hash(user.userpassword)
@@ -47,7 +46,6 @@ async def login(
         statetments = select(models.User).where(models.User.useremail == form_data.useremail)
         result = await db.execute(statetments)
         user = result.scalar_one_or_none()
-        # user = db.query(models.User).filter(models.User.email == user.email).first()
         if not user or not auth.verify_password(form_data.userpassword, user.hashed_password):
             raise HTTPException(
                 status_code=401,

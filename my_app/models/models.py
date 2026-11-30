@@ -25,7 +25,7 @@ class Project(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
 
-    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user.id"), primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), primary_key=True, default=uuid.uuid4)
 
     owner: Mapped["User"] = relationship(backref="projects")
 
@@ -37,10 +37,12 @@ class Client(Base):
     email = mapped_column(String)
     owner_id = mapped_column(Integer, ForeignKey("users.id"))
 
-    invoices = relationship("User", back_populates="client")
-    clients = relationship("Invoices", back_populates="client")
+    owner: Mapped["User"] = relationship(backref="clients")
 
-class Invoice(Base):
+    invoices = relationship("User", back_populates="clients")
+    clients = relationship("Invoices", back_populates="clients")
+
+class Invoices(Base):
     __tablename__ = "invoices"
 
     id = mapped_column(Integer, primary_key=True, index=True)
@@ -51,6 +53,8 @@ class Invoice(Base):
 
     owner_id = mapped_column(Integer, ForeignKey("users.id"))
     client_id = mapped_column(Integer, ForeignKey("clients.id"))
+
+    owner: Mapped["User"] = relationship(backref="projects")
 
     invoices = relationship("User", back_populates="invoices")
     clients = relationship("Invoices", back_populates="invoices")
