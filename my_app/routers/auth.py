@@ -24,9 +24,9 @@ async def signup(
             raise HTTPException(status_code=400, detail="Email already registered")
         hashed_password = auth.get_password_hash(user.userpassword)
         new_user = models.User(
-            username=user.username,
-            useremail=user.email, # might edit
-            hashed_password=hashed_password,
+            username = user.username,
+            useremail = user.email, # might edit
+            hashed_password = hashed_password,
         )
     except Exception as e:
         print(f'Signup failed: {e}')
@@ -34,8 +34,8 @@ async def signup(
         raise HTTPException(status_code=500, detail=str(e))
 
     db.add(new_user)
-    await db.commit()
-    await db.refresh(new_user)
+    db.commit()
+    db.refresh(new_user)
     return new_user
 
 @router.post("/login", response_model=schemas.Token)
