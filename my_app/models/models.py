@@ -11,6 +11,7 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
 
     username = mapped_column(String)
     useremail = mapped_column(String)
+    userpassword = mapped_column(String)
 
     is_active = mapped_column(Boolean, default=True)
     created_at = mapped_column(DateTime(timezone=True), server_default=func.now())

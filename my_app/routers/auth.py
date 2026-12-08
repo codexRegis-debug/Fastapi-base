@@ -25,8 +25,8 @@ async def signup(
         hashed_password = auth.get_password_hash(user.userpassword)
         new_user = models.User(
             username = user.username,
-            useremail = user.email, # might edit
-            hashed_password = hashed_password,
+            useremail = user.useremail, # might edit
+            userpassword = hashed_password,
         )
     except Exception as e:
         print(f'Signup failed: {e}')

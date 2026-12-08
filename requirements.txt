@@ -12,3 +12,4 @@ alembic
 pydantic-settings
 asyncio-redis
 slowapi
+pytest
