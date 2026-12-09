@@ -26,16 +26,18 @@ async def signup(
         new_user = models.User(
             username = user.username,
             useremail = user.useremail, # might edit
-            userpassword = hashed_password,
+            email = user.useremail,
+            hashed_password = hashed_password,
         )
     except Exception as e:
         print(f'Signup failed: {e}')
-
+        # raise error after printing it
         raise HTTPException(status_code=500, detail=str(e))
 
     db.add(new_user)
-    db.commit()
-    db.refresh(new_user)
+    await db.commit()
+    await db.refresh(new_user)
+
     return new_user
 
 @router.post("/login", response_model=schemas.Token)
@@ -50,7 +52,7 @@ async def login(
         if not user or not auth.verify_password(form_data.userpassword, user.hashed_password):
             raise HTTPException(
                 status_code=401,
-                detail="Invalid credentials"
+                detail="Invalid credentials",
             )
 
         access_token = auth.create_access_token(data={"user_id": user.id})

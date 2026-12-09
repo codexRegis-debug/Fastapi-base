@@ -14,7 +14,7 @@ class UserLogin(BaseModel):
 class UserOut(BaseModel):
     username: str
     useremail: EmailStr
-    userpassword: str
+    # userpassword: str
     class Config:
         from_attributes = True
 

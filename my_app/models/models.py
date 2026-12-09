@@ -9,9 +9,8 @@ from my_app.data.my_base import Base
 class User(SQLAlchemyBaseUserTableUUID, Base):
     __tablename__ = 'users'
 
-    username = mapped_column(String)
-    useremail = mapped_column(String)
-    userpassword = mapped_column(String)
+    username: Mapped[str] = mapped_column(String(200), nullable=False)
+    useremail: Mapped[str] = mapped_column(String(200), nullable=False)
 
     is_active = mapped_column(Boolean, default=True)
     created_at = mapped_column(DateTime(timezone=True), server_default=func.now())
