@@ -2,12 +2,14 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
+from fastapi import WebSocket
+
 from my_app.routers import auth
 from my_app.data import my_base
 from my_app.models import models
 from my_app.core.users import fastapi_users, auth_backend
 from my_app.services.realtime import manager, asyncpg
-from fastapi import WebSocket
+from my_app.payments import payments
 
 async def init_models():
     async with engine.begin() as conn:
@@ -28,6 +30,9 @@ app.add_middleware(
     allow_headers =["Authorization", "Content-Type", "X-Requested-With"],
 )
 
+app.include_router(payments.router, prefix="/api/payments")
+app.include_router(auth.router, prefix="/api")
+
 @app.websocket("/realtime")   # Not sure if this should be here. Might migrate it to my_app.services.realtime.py later
 async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)
@@ -38,8 +43,6 @@ async def websocket_endpoint(websocket: WebSocket):
             await asyncio.sleep(1.5)
     finally:
         await conn.close()
-
-app.include_router(auth.router, prefix="/api")
 
 '''
 app.include_router(

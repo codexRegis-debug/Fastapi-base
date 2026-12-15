@@ -4,8 +4,8 @@ import os
 import uuid
 import json
 
-
 from my_app.data import my_base
+from my_app.services import auth
 
 router = APIRouter(prefix="/api/payments", tags=["payments"])
 
@@ -20,7 +20,7 @@ class InitBody(BaseModel):
 @router.post("/initialize")
 async def initialize_payment(
     body: InitBody,
-    user=Depends() # create a get_current_user function in auth.py
+    user=Depends(auth.get_current_user) # create a get_current_user function in auth.py
 ):
     if body.amount < 5000:
         raise HTTPException(400, "Minimum amount is N5000")
