@@ -46,8 +46,8 @@ async def login(
     db: AsyncSession = Depends(my_base.get_db)
 ):
     try:
-        statetments = select(models.User).where(models.User.useremail == form_data.useremail)
-        result = await db.execute(statetments)
+        statements = select(models.User).where(models.User.useremail == form_data.useremail)
+        result = await db.execute(statements)
         user = result.scalar_one_or_none()
         if not user or not auth.verify_password(form_data.userpassword, user.hashed_password):
             raise HTTPException(
@@ -55,9 +55,9 @@ async def login(
                 detail="Invalid credentials",
             )
 
-        access_token = auth.create_access_token(data={"user_id": user.id})
+        access_token = auth.create_access_token(data = { "user_id": str(user.id) })
         return {
-            "access_tokens": access_token,
+            "access_token": access_token,
             "token_type": "bearer",
         }
 
@@ -70,3 +70,7 @@ async def login(
 @router.get('/users', response_model=schemas.Token) # Not sure but come later to debug
 async def read_users():
     pass #  come later to debug
+
+@router.delete('/users', response_model=schemas.UserOut)
+async def delete_users():
+    pass # come later
