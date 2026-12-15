@@ -25,7 +25,7 @@ async def signup(
         hashed_password = auth.get_password_hash(user.userpassword)
         new_user = models.User(
             username = user.username,
-            useremail = user.useremail, # might edit
+            useremail = user.useremail,
             email = user.useremail,
             hashed_password = hashed_password,
         )
@@ -66,11 +66,6 @@ async def login(
 
         raise HTTPException(status_code=500, detail=str(e))
 
-
-@router.get('/users', response_model=schemas.Token) # Not sure but come later to debug
-async def read_users():
-    pass #  come later to debug
-
 @router.delete('/users', response_model=schemas.UserOut)
 async def delete_users():
-    pass # come later
+    pass # come later to complete
