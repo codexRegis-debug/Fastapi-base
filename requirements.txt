@@ -13,3 +13,4 @@ pydantic-settings
 asyncio-redis
 slowapi
 pytest
+httpx
