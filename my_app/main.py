@@ -44,26 +44,6 @@ async def websocket_endpoint(websocket: WebSocket):
     finally:
         await conn.close()
 
-'''
-app.include_router(
-    fastapi_users.get_register_router(auth_backend),
-    prefix = "/auth/jwt",
-    tags = ["auth"],
-)
-
-app.include_router(
-    fastapi_users.get_register_router(),
-    prefix = "/auth",
-    tags = ["auth"],
-)
-
-app.include_router(
-    fastapi_users.get_users_register_router(),
-    prefix = "/users",
-    tags = ["users"],
-)
-'''
-
 @app.get('/api')
 async def get_message():
     return {
