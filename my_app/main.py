@@ -1,8 +1,9 @@
 # Main entrypoint
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
-import uvicorn
 from fastapi import WebSocket
+import uvicorn
+import os
 
 from my_app.routers import auth
 from my_app.data import my_base
@@ -20,7 +21,7 @@ app = FastAPI(
     description="A multipurpose backend system",
 )
 
-origins = ["http://localhost:5173",]
+origins = [os.getenv("FRONTEND_URL", "http://localhost:5173")]
 
 app.add_middleware(
     CORSMiddleware,

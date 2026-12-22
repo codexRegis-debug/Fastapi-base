@@ -39,9 +39,9 @@ class Payment(Base):
     amount_kobo: Mapped[int] = mapped_column(Integer, nullable=False)
     status: Mapped[str] = mapped_column(String, nullable=False, default="pending")
     channel: Mapped[str] = mapped_column(String, nullable=True)
-    
+
     metadata_ = mapped_column("metadata", JSON, default=dict)
     paid_at = mapped_column(DateTime(timezone=True), nullable=True)
     created_at = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    payer: Mapped["User"] = relationship("User", back_populates="payments")
+    users: Mapped["User"] = relationship("User", back_populates="payments")

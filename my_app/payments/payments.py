@@ -65,7 +65,7 @@ async def initialize_payment(
     return {
         "authorization_url": data["data"]["authorization_url"],
         "reference": reference,
-        "access_code": data["data"]["access_code"]
+        "access_code": data["data"]["access_code"],
     }
 
 @router.get("/{reference}")
@@ -77,7 +77,7 @@ async def get_payment(
     result = await database.execute(
         select(Payment).where(
             Payment.reference == reference,
-            Payment.user_id == user.id
+            Payment.user_id == user.id,
         )
     )
 
@@ -111,9 +111,7 @@ async def paystack_webhook(
     lock_key = f"payments:lock:{reference}"
     locked = await redis.set(lock_key, "1", nx=True, ex=30)
     if not locked:
-        return {
-            "status": "already processed"
-        }
+        return { "status": "already processed" }
 
     try:
         # Idempotency - check database first
@@ -122,7 +120,7 @@ async def paystack_webhook(
                 Payment.reference == reference
             )
         )
-        
+
         if not payment:
             return { "status": "unknown reference" }
         if payment.status == "success":
