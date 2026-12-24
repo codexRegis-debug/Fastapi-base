@@ -45,6 +45,13 @@ async def websocket_endpoint(websocket: WebSocket):
     finally:
         await conn.close()
 
+@app.get('/')
+async def root():
+    return {
+        "status": "OK",
+        "service": "fastapi-base-9qkq.onrender.com"
+    }
+
 @app.get('/api')
 async def get_message():
     return {

@@ -26,4 +26,4 @@ RUN pip3 install --no-cache-dir --upgrade pip && \
 COPY ./my_app /my_app/my_app
 
 
-CMD ["python3", "-m", "uvicorn", "my_app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python3", "-m", "alembic", "upgrade", "head", "uvicorn", "my_app.main:app", "--host", "0.0.0.0", "--port", "8000"]
