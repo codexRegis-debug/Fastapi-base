@@ -8,7 +8,7 @@ services:
       POSTGRES_DB: my_app
     ports: ["5432:5432"]
     healthcheck:                                # Newly added and not sure if it'll work, restart server to see
-      #text: ["CMD_SHELL", "pg_isready -U postgres"]
+      test: ["CMD_SHELL", "pg_isready -U postgres"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -30,7 +30,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://postgres:my-password@db:5432/my_app
       REDIS_URL: redis://redis:6379
       SECRET_KEY: j23iei3093oikedo39ied9ekei43er93oie
-    depends_on: [db, redis]
+    depends_on: [db, redis, "condition", "service_healthy"]
     #  FIXED: Bypassing global python3 to call the explicit local binary layout
     command: python3 -m uvicorn my_app.main:app --host 0.0.0.0 --port 8000 --reload
 
