@@ -21,7 +21,7 @@ app = FastAPI(
     description="A multipurpose backend system",
 )
 
-origins = [os.getenv("FRONTEND_URL").rstrip("/")]
+origins = os.getenv("FRONTEND_URL", "").rstrip("/")
 
 app.add_middleware(
     CORSMiddleware,
