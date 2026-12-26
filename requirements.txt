@@ -14,4 +14,3 @@ asyncio-redis
 slowapi
 pytest
 httpx
-psycopg2
