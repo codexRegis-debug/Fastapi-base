@@ -15,8 +15,7 @@ ENV LANG=en_US.UTF-8 \
 
 # 4. Set up the working directory inside the container
 WORKDIR /my_app \
-   /my_app/alembic.ini \
-   /my_app/alembic/env.py
+   /my_app/alembic.ini 
 
 
 
