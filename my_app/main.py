@@ -21,14 +21,17 @@ app = FastAPI(
     description="A multipurpose backend system",
 )
 
-origins = [os.getenv("FRONTEND_URL", "http://localhost:5173")]
+origins = [os.getenv("FRONTEND_URL").rstrip("/")]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins = origins,
+    allow_origins = [
+        origins,
+        "http://localhost:5173",
+    ],
     allow_credentials = True,
     allow_methods =["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers =["Authorization", "Content-Type", "X-Requested-With"],
+    allow_headers =["*"],
 )
 
 app.include_router(payments.router, prefix="/api/payments")
