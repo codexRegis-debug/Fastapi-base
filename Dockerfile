@@ -14,8 +14,7 @@ ENV LANG=en_US.UTF-8 \
     LC_ALL=en_US.UTF-8
 
 # 4. Set up the working directory inside the container
-WORKDIR /my_app \
-   /my_app/alembic.ini
+WORKDIR /my_app 
 
 
 COPY requirements.txt .
