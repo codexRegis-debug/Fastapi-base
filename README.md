@@ -1,8 +1,8 @@
-Fastapi-base (FastAPI + SQLAlchemy + PostgreSQL)
+## Fastapi-base (FastAPI + SQLAlchemy + PostgreSQL)
 
 A lightweight, self-hosted Backend-as-a-Service (BaaS) inspired by Supabase. Built with FastAPI, SQLAlchemy, and PostgreSQL, it gives you instant REST APIs, user authentication, and database management out of the box.
 
-Features
+# Features
 
 • Auto-Generated CRUD APIs: Expose PostgreSQL tables over REST with automatic filtering, pagination, and OpenAPI docs.
 • Built-in Auth: Ready-to-use JWT authentication, user signup/login, and role-based access control.
